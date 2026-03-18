@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C++ Quest V2 — Dark Fantasy Learning RPG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar glass">
+      <div class="brand">
+        <div class="crest">✦</div>
+        <div>
+          <h1>C++ Quest V2</h1>
+          <p>Dark-fantasy typing quest</p>
+        </div>
+      </div>
+
+      <div class="player-card card-panel">
+        <div class="player-row">
+          <div>
+            <div class="tiny-label">Adventurer</div>
+            <div id="playerRank" class="value fantasy">Novice Scribe</div>
+          </div>
+          <div class="sigil">🜂</div>
+        </div>
+
+        <div class="meter-label-row">
+          <span>Level <span id="playerLevel">1</span></span>
+          <span><span id="playerXP">0</span> XP</span>
+        </div>
+        <div class="xp-track"><div id="xpFill" class="xp-fill"></div></div>
+
+        <div class="stat-grid">
+          <div class="stat-box"><span class="tiny-label">Hearts</span><strong id="playerHearts">5</strong></div>
+          <div class="stat-box"><span class="tiny-label">Streak</span><strong id="playerStreak">0</strong></div>
+          <div class="stat-box"><span class="tiny-label">Typed Wins</span><strong id="playerMastered">0</strong></div>
+          <div class="stat-box"><span class="tiny-label">Badges</span><strong id="playerBadges">0</strong></div>
+        </div>
+      </div>
+
+      <nav class="nav-list card-panel">
+        <button class="nav-btn active" data-screen="map">World Map</button>
+        <button class="nav-btn" data-screen="lesson">Typed Trials</button>
+        <button class="nav-btn" data-screen="practice">Practice Grounds</button>
+        <button class="nav-btn" data-screen="boss">Boss Trials</button>
+        <button class="nav-btn" data-screen="codex">Codex</button>
+        <button class="nav-btn" data-screen="achievements">Achievements</button>
+        <button class="nav-btn" data-screen="options">Options</button>
+      </nav>
+
+      <div class="sidebar-footer card-panel">
+        <div class="tiny-label">Current Quest</div>
+        <div id="currentQuestText">Begin your initiation in the Hollow Terminal.</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar glass">
+        <div>
+          <h2 id="screenTitle">World Map</h2>
+          <p id="screenSubtitle">Choose the next realm on your learning path.</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="saveBtn" class="secondary-btn">Save</button>
+          <button id="resetProgressBtn" class="danger-btn">Reset</button>
+        </div>
+      </header>
+
+      <section id="screen-map" class="screen active">
+        <div class="hero-banner glass">
+          <div>
+            <div class="eyebrow">Dark Fantasy C++ RPG</div>
+            <h3>Write code as your main weapon and learn C++ gradually from zero.</h3>
+            <p>
+              The core of the game is typed code challenges. Multiple choice exists only as support,
+              quick checks, and review. Progress through realms, train in drills, and survive boss battles.
+            </p>
+          </div>
+          <div class="hero-orb">⚔</div>
+        </div>
+        <div id="realmGrid" class="realm-grid"></div>
+      </section>
+
+      <section id="screen-lesson" class="screen">
+        <div class="content-grid">
+          <article class="glass content-panel">
+            <div class="panel-head">
+              <div>
+                <div class="eyebrow" id="lessonRealmTag">Realm</div>
+                <h3 id="lessonTitle">Typed Trial</h3>
+              </div>
+              <span id="lessonProgressTag" class="badge">0 / 0 solved</span>
+            </div>
+            <div id="lessonContent" class="lesson-content"></div>
+            <div class="lesson-actions">
+              <button id="showExampleBtn" class="secondary-btn">Show Example</button>
+              <button id="nextChallengeBtn" class="primary-btn">Open Typed Trial</button>
+            </div>
+            <div id="lessonExample" class="code-example hidden"></div>
+          </article>
+
+          <aside class="glass side-panel">
+            <div class="panel-head">
+              <h3>Typing Chamber</h3>
+              <span id="challengeTypeTag" class="badge">Typed Code</span>
+            </div>
+            <div id="challengeCard" class="challenge-card empty-state">
+              Select a realm on the map, then begin a typed lesson.
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="screen-practice" class="screen">
+        <div class="content-grid">
+          <article class="glass content-panel">
+            <div class="panel-head">
+              <div>
+                <div class="eyebrow">Review Mode</div>
+                <h3>Practice Grounds</h3>
+              </div>
+              <span class="badge">Typing First • No XP Farming</span>
+            </div>
+            <p class="muted">
+              Repeat the same concept as many times as needed. Practice mode is built for typing drills first,
+              with optional quick-check multiple choice mixed in only if you choose it.
+            </p>
+            <div class="practice-controls">
+              <label>Realm<select id="practiceRealmSelect"></select></label>
+              <label>Topic<select id="practiceTopicSelect"></select></label>
+              <label>Drill Type<select id="practiceModeSelect"><option value="typed">Typed Code</option><option value="mixed">Mixed</option><option value="mcq">Multiple Choice</option></select></label>
+            </div>
+            <div class="practice-actions">
+              <button id="startPracticeBtn" class="primary-btn">Start Drill</button>
+              <button id="newPracticeBtn" class="secondary-btn">Next Drill</button>
+            </div>
+          </article>
+
+          <aside class="glass side-panel">
+            <div class="panel-head"><h3>Drill Arena</h3><span class="badge">Repeat Freely</span></div>
+            <div id="practiceCard" class="challenge-card empty-state">Choose a realm and topic to begin your typing drills.</div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="screen-boss" class="screen">
+        <div class="content-grid boss-grid">
+          <article class="glass content-panel">
+            <div class="panel-head">
+              <div><div class="eyebrow">Boss Encounters</div><h3>Realm Trials</h3></div>
+              <span class="badge">Mainly Typed</span>
+            </div>
+            <p class="muted">Each realm ends with a boss trial. Most phases are typed code phases, with a few quick logic checks between them.</p>
+            <div id="bossList" class="boss-list"></div>
+          </article>
+          <aside class="glass side-panel">
+            <div class="panel-head"><h3>Boss Arena</h3><span id="bossStatusBadge" class="badge">Awaiting challenger</span></div>
+            <div id="bossCard" class="challenge-card empty-state">Select a boss trial to begin.</div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="screen-codex" class="screen">
+        <div class="glass content-panel full-panel">
+          <div class="panel-head"><div><div class="eyebrow">Reference Library</div><h3>Arcane Codex</h3></div></div>
+          <div class="codex-controls"><input id="codexSearch" type="text" placeholder="Search topics like loops, pointers, vectors..." /></div>
+          <div id="codexEntries" class="codex-entries"></div>
+        </div>
+      </section>
+
+      <section id="screen-achievements" class="screen">
+        <div class="glass content-panel full-panel">
+          <div class="panel-head"><div><div class="eyebrow">Milestones</div><h3>Achievements & Badges</h3></div></div>
+          <div id="achievementGrid" class="achievement-grid"></div>
+        </div>
+      </section>
+
+      <section id="screen-options" class="screen">
+        <div class="glass content-panel full-panel">
+          <div class="panel-head"><div><div class="eyebrow">Camp Settings</div><h3>Options</h3></div></div>
+          <div class="options-grid">
+            <label class="option-card"><span>Player Name</span><input id="playerNameInput" type="text" placeholder="Your name" maxlength="20" /></label>
+            <label class="option-card"><span>Typing Focus</span><select id="focusPreferenceSelect"><option value="typed">Mostly Typed</option><option value="mixed">Balanced</option></select></label>
+            <label class="option-card toggle-row"><span>Show gentle hints first</span><input id="gentleHintsToggle" type="checkbox" checked /></label>
+            <label class="option-card toggle-row"><span>Auto-open next typed trial</span><input id="autoAdvanceToggle" type="checkbox" checked /></label>
+          </div>
+          <div class="options-actions"><button id="applyOptionsBtn" class="primary-btn">Apply Options</button></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
